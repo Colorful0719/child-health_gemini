@@ -1,6 +1,6 @@
-const FORM_ID = "1FAIpQLScXP8f1JzFq-kFYnZiLsGDUXQSQDUcE0OieeOMg4Lr6YvZzgA";
-const ENTRY_NAME = "entry.111555726";
-const ENTRY_DATA = "entry.2065308468";
+const FORM_ID = "1FAIpQLSfDJYRFhiteyW0NSp2OogatiWnKTJ2Am8tbMLCre-TM5rDinQ";
+const ENTRY_NAME = "entry.1197153022";
+const ENTRY_DATA = "entry.1881303391";
 
 // 練習題資料庫：維持 p1a.png, p1b.png 英文格式
 const practiceQuestions = [
