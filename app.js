@@ -55,7 +55,6 @@ const questions = [
   ["s15", "安全", "42. 如果我不小心受傷流血了，我會…", "自己躲起來哭", "找大人幫忙", "b", 84, 83]
 ];
 
-// 為了計算精確總秒數，state 裡面除了文字格式，我們額外增加記下原始 Date 物件的欄位
 let state = { 
     isPractice: true, 
     pIndex: 0, 
@@ -170,11 +169,9 @@ function handle(choice) {
 }
 
 function submit() {
-    // 🎯 1. 抓取精確的結束時間物件與字串
     const endRawObj = new Date();
     state.endTimeStr = getCurrentTimeFormatted(endRawObj);
 
-    // 🎯 2. 自動計算總作答秒數（結束毫秒 - 開始毫秒 ➡️ 除以 1000 ➡️ 無條件捨去變整數）
     let totalSeconds = 0;
     if (state.startRawObj) {
         const diffMs = endRawObj.getTime() - state.startRawObj.getTime();
@@ -192,7 +189,6 @@ function submit() {
         return val;
     });
     
-    // 🎯 3. 欄位串接：42題答案, 各大題得分, 總分, [測驗開始時分秒], [測驗結束時分秒], [總作答時間秒數]
     const summary = [
         ...details, 
         scores.h, scores.e, scores.n, scores.v, scores.s, scores.total,
@@ -210,16 +206,20 @@ function submit() {
     let finalUser = state.user || document.getElementById("userNameInput").value.trim() || "未知編碼";
     const finalIdentity = finalUser + "_" + classCode;
     
-    const fd = new FormData();
-    fd.append(ENTRY_NAME, finalIdentity);
-    fd.append(ENTRY_DATA, summary);
+    // 🎯 採用標準 URLSearchParams 封裝發送
+    const params = new URLSearchParams();
+    params.append(ENTRY_NAME, finalIdentity);
+    params.append(ENTRY_DATA, summary);
     
     fetch("https://docs.google.com/forms/d/e/" + FORM_ID + "/formResponse", { 
         method: "POST", 
         mode: "no-cors", 
-        body: fd 
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: params.toString() 
     }).then(function() {
-        console.log("資料發送成功");
+        console.log("已成功發送到新表單！");
     });
 }
 
@@ -238,7 +238,6 @@ window.onload = function() {
         state.index = 0;
         state.answers = [];
         
-        // 🎯 點擊開始測驗的瞬間，記錄開始時間物件與字串
         state.startRawObj = new Date();
         state.startTimeStr = getCurrentTimeFormatted(state.startRawObj);
         
